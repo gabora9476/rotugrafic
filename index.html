@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotugrafic Design | Calcomanías, Rotulados y Estampados Urbanos</title>
+<meta name="description" content="Rotugrafic Design: calcomanías, rotulados, impresiones, tarjetas de presentación, estampados textiles y livery vehicular con diseño urbano de alto impacto.">
+<meta name="theme-color" content="#141310">
+<!-- Favicon temporal: cuando tengas tu logo, reemplaza el href de esta línea por el link a tu imagen -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23ffc933'/%3E%3Ctext x='50' y='70' font-family='Arial,sans-serif' font-weight='900' font-size='58' text-anchor='middle' fill='%2317160f'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* =========================================================
+   RESET Y VARIABLES
+   Paleta inspirada en un taller de rotulación: negro cálido,
+   verde de tapete de corte, papel/vinilo blanco, amarillo de
+   seguridad y rojo spray como acentos.
+========================================================= */
+*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+:root{
+  --mat-black:#141310;
+  --mat-black-2:#0d0c0a;
+  --mat-green:#1c2a20;
+  --mat-green-2:#243627;
+  --paper:#f3efe3;
+  --paper-2:#e8e2d0;
+  --safety-yellow:#ffc933;
+  --spray-red:#ff4f3a;
+  --ink:#17160f;
+  --ink-muted:#6d6a58;
+  --text-hi:#f5f2e8;
+  --text-mid:#a6a394;
+  --text-low:#726f60;
+  --border-soft:rgba(245,242,232,.12);
+  --font-display:'Bungee',sans-serif;
+  --font-body:'Space Grotesk',sans-serif;
+  --font-mono:'Space Mono',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+body{
+  background:var(--mat-black);
+  color:var(--text-hi);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+img{ max-width:100%; display:block; }
+ul{ list-style:none; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; background:none; border:none; cursor:pointer; color:inherit; }
+section{ padding-block:7rem; position:relative; overflow:hidden; }
+.container{ width:100%; max-width:1240px; margin-inline:auto; padding-inline:1.5rem; position:relative; z-index:2; }
+
+/* Texto gigante desenfocado de fondo (efecto blur) */
+.bg-number{
+  position:absolute; top:-6%; right:-2%; z-index:0;
+  font-family:var(--font-display); line-height:.85;
+  font-size:clamp(9rem,26vw,22rem);
+  color:var(--safety-yellow); opacity:.06; filter:blur(3px);
+  pointer-events:none; user-select:none;
+}
+.bg-number.left{ right:auto; left:-3%; color:var(--spray-red); }
+.bg-word{
+  position:absolute; z-index:0; white-space:nowrap;
+  font-family:var(--font-display); color:var(--paper); opacity:.045; filter:blur(5px);
+  pointer-events:none; user-select:none;
+}
+
+/* Resplandores de color en las secciones (rompen la monotonía de fondo plano) */
+.glow{ position:absolute; z-index:0; border-radius:50%; filter:blur(90px); pointer-events:none; }
+.glow-yellow{ background:var(--safety-yellow); opacity:.16; }
+.glow-red{ background:var(--spray-red); opacity:.14; }
+
+/* Bordes rasgados tipo hoja de calcomanías perforada, entre secciones */
+.torn-top{
+  clip-path:polygon(
+    0% 26px,4% 0,8% 26px,12% 0,16% 26px,20% 0,24% 26px,28% 0,
+    32% 26px,36% 0,40% 26px,44% 0,48% 26px,52% 0,56% 26px,60% 0,
+    64% 26px,68% 0,72% 26px,76% 0,80% 26px,84% 0,88% 26px,92% 0,
+    96% 26px,100% 0,100% 100%,0% 100%
+  );
+  padding-top:calc(7rem + 26px);
+}
+
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--safety-yellow);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+/* =========================================================
+   UTILIDADES DE TIPOGRAFÍA
+========================================================= */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.8rem;
+  letter-spacing:.12em;
+  color:var(--safety-yellow);
+  text-transform:uppercase;
+  display:inline-block;
+  margin-bottom:1rem;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.9rem,4.5vw,3.2rem);
+  line-height:1.15;
+  margin-bottom:1rem;
+}
+.section-title .accent{ color:var(--safety-yellow); }
+.section-sub{ color:var(--text-mid); max-width:560px; font-size:1.05rem; }
+.section-header{ margin-bottom:3.5rem; }
+.reveal{ opacity:0; }
+.servicio-card,.catalogo-tile,.proceso-step{ opacity:0; }
+
+/* =========================================================
+   TEXTURA DE GRANO (efecto de impresión)
+========================================================= */
+.grain-overlay{
+  position:fixed; inset:0; z-index:200; pointer-events:none; opacity:.045; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   CURSOR PERSONALIZADO (estilo mira de plotter de corte)
+========================================================= */
+.cursor-dot,.cursor-reticle{ position:fixed; top:0; left:0; pointer-events:none; z-index:9998; }
+.cursor-dot{ width:6px; height:6px; margin:-3px 0 0 -3px; background:var(--safety-yellow); border-radius:50%; }
+.cursor-reticle{
+  width:34px; height:34px; margin:-17px 0 0 -17px; border:1px solid var(--safety-yellow); border-radius:50%;
+  transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
+}
+.cursor-reticle::before,.cursor-reticle::after{ content:''; position:absolute; background:var(--safety-yellow); }
+.cursor-reticle::before{ width:100%; height:1px; top:50%; left:0; transform:translateY(-50%); }
+.cursor-reticle::after{ width:1px; height:100%; left:50%; top:0; transform:translateX(-50%); }
+body.has-custom-cursor{ cursor:none; }
+body.has-custom-cursor a, body.has-custom-cursor button{ cursor:none; }
+body.cursor-hover .cursor-reticle{ width:56px; height:56px; margin:-28px 0 0 -28px; background:rgba(255,201,51,.08); border-color:var(--spray-red); }
+body.cursor-hover .cursor-reticle::before, body.cursor-hover .cursor-reticle::after{ background:var(--spray-red); }
+@media (hover:none),(pointer:coarse){ .cursor-dot,.cursor-reticle{ display:none !important; } }
+
+/* =========================================================
+   PRELOADER
+========================================================= */
+.preloader{
+  position:fixed; inset:0; z-index:9999; background:var(--mat-black);
+  display:flex; align-items:center; justify-content:center;
+  animation:preloaderOut .7s var(--ease) forwards; animation-delay:1.4s;
+}
+.preloader-inner{ text-align:center; }
+.preloader-logo{ font-family:var(--font-display); font-size:clamp(1.6rem,6vw,2.4rem); color:var(--text-hi); }
+.preloader-line{ width:220px; height:2px; background:var(--border-soft); margin:1.1rem auto 0; position:relative; overflow:hidden; }
+.preloader-line::after{
+  content:''; position:absolute; inset:0; background:var(--safety-yellow);
+  transform:scaleX(0); transform-origin:left; animation:preloaderFill 1.2s var(--ease) forwards;
+}
+.preloader-tag{ font-family:var(--font-mono); font-size:.7rem; letter-spacing:.15em; color:var(--text-low); margin-top:.9rem; display:block; }
+@keyframes preloaderFill{ to{ transform:scaleX(1); } }
+@keyframes preloaderOut{ to{ opacity:0; visibility:hidden; } }
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding-block:1.3rem; border-bottom:1px solid transparent;
+  transition:padding .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease);
+}
+.navbar.scrolled{ padding-block:.85rem; background:rgba(20,19,16,.9); backdrop-filter:blur(10px); border-bottom-color:var(--border-soft); }
+.nav-container{ max-width:1240px; margin-inline:auto; padding-inline:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.nav-logo{ font-family:var(--font-display); font-size:1.1rem; color:var(--text-hi); display:flex; align-items:center; gap:.5rem; }
+.nav-logo .dot{ width:8px; height:8px; background:var(--safety-yellow); border-radius:50%; }
+.nav-links{ display:flex; align-items:center; gap:2.2rem; }
+.nav-link{
+  font-family:var(--font-mono); font-size:.8rem; letter-spacing:.04em; text-transform:uppercase;
+  position:relative; padding-bottom:4px; color:var(--text-mid); transition:color .25s;
+}
+.nav-link::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--safety-yellow); transition:width .3s var(--ease); }
+.nav-link:hover{ color:var(--text-hi); }
+.nav-link:hover::after{ width:100%; }
+.btn-nav{ padding:.65rem 1.4rem; font-size:.8rem; }
+.mobile-only-cta{ display:none; }
+.hamburger{ display:none; flex-direction:column; gap:5px; width:30px; z-index:160; }
+.hamburger span{ display:block; width:100%; height:2px; background:var(--text-hi); transition:transform .3s var(--ease), opacity .2s var(--ease); }
+.hamburger.active span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2){ opacity:0; }
+.hamburger.active span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+@media (max-width:900px){
+  .nav-links{
+    position:fixed; top:0; right:-100%; width:min(320px,80vw); height:100vh;
+    background:var(--mat-black-2); flex-direction:column; justify-content:center; align-items:flex-start;
+    padding:2rem; gap:1.6rem; transition:right .4s var(--ease); z-index:150; border-left:1px solid var(--border-soft);
+  }
+  .nav-links.active{ right:0; }
+  .btn-nav{ display:none; }
+  .mobile-only-cta{ display:block; margin-top:.6rem; }
+  .hamburger{ display:flex; }
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+.btn{
+  --mx:0px; --my:0px; --lift:0px; --rot:0deg;
+  position:relative; display:inline-flex; align-items:center; gap:.6rem; padding:1rem 1.9rem;
+  font-family:var(--font-mono); font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em;
+  border:2px solid var(--ink); cursor:pointer; overflow:hidden; isolation:isolate;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  transform:translate(var(--mx),var(--my)) translateY(var(--lift)) rotate(var(--rot));
+  transition:transform .25s var(--ease), box-shadow .3s var(--ease), color .3s var(--ease);
+}
+.btn:hover{ --lift:-4px; --rot:-1.5deg; }
+.btn::before{
+  content:''; position:absolute; inset:0; z-index:-1;
+  transform:translateX(-102%); transition:transform .45s var(--ease);
+}
+.btn:hover::before{ transform:translateX(0); }
+.btn .btn-arrow{ transition:transform .3s var(--ease); }
+.btn:hover .btn-arrow{ transform:translateX(5px) rotate(-8deg); }
+
+.btn-primary{ background:var(--safety-yellow); color:var(--ink); box-shadow:0 10px 0 var(--ink); }
+.btn-primary::before{ background:var(--spray-red); }
+.btn-primary:hover{ color:var(--paper); box-shadow:0 6px 0 var(--ink),0 16px 30px rgba(255,79,58,.35); }
+
+.btn-outline{ background:var(--mat-black); border-color:var(--text-hi); color:var(--text-hi); box-shadow:0 10px 0 var(--border-soft); }
+.btn-outline::before{ background:var(--safety-yellow); }
+.btn-outline:hover{ border-color:var(--safety-yellow); color:var(--ink); box-shadow:0 6px 0 var(--border-soft); }
+.btn-block{ width:100%; justify-content:center; }
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+  min-height:100vh; padding-block:9rem 5rem; display:flex; align-items:center;
+  position:relative; overflow:hidden; perspective:1400px;
+  background:
+    radial-gradient(ellipse 60% 50% at 25% 20%, rgba(255,79,58,.14), transparent),
+    radial-gradient(ellipse 55% 45% at 82% 78%, rgba(255,201,51,.1), transparent),
+    var(--mat-black);
+}
+.hero-grid-overlay{
+  position:absolute; inset:-10% -10% -10% -10%; z-index:1; pointer-events:none;
+  background-image:linear-gradient(var(--border-soft) 1px,transparent 1px), linear-gradient(90deg,var(--border-soft) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse at center, black 35%, transparent 75%);
+  mask-image:radial-gradient(ellipse at center, black 35%, transparent 75%);
+  opacity:.7;
+}
+.reg-mark{ position:absolute; width:18px; height:18px; opacity:.5; z-index:3; }
+.reg-mark::before,.reg-mark::after{ content:''; position:absolute; background:var(--safety-yellow); }
+.reg-mark::before{ width:100%; height:1px; top:50%; left:0; }
+.reg-mark::after{ width:1px; height:100%; left:50%; top:0; }
+.reg-tl{ top:96px; left:1.5rem; } .reg-tr{ top:96px; right:1.5rem; }
+.reg-bl{ bottom:28px; left:1.5rem; } .reg-br{ bottom:28px; right:1.5rem; }
+
+.hero-content{ position:relative; z-index:4; max-width:760px; }
+.hero-title{ font-family:var(--font-display); font-size:clamp(2.6rem,9vw,7rem); line-height:1.02; margin:1.1rem 0 1.4rem; }
+.hero-title .line{ display:block; }
+.hero-title .line.outline{ color:var(--safety-yellow); }
+@supports (-webkit-text-stroke:1px black){
+  .hero-title .line.outline{ color:transparent; -webkit-text-stroke:2px var(--safety-yellow); }
+}
+.hero-subtitle{ color:var(--text-mid); font-size:1.1rem; max-width:520px; margin-bottom:2.2rem; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; }
+
+.hero-stage{ position:absolute; inset:0; z-index:2; pointer-events:none; transform-style:preserve-3d; transition:transform .2s var(--ease); }
+.sticker-layer{ position:absolute; animation:stickerFloat 7s ease-in-out infinite; animation-delay:var(--delay); }
+@keyframes stickerFloat{
+  0%,100%{ transform:translateZ(var(--z)) rotate(var(--rot)) translateY(0); }
+  50%{ transform:translateZ(var(--z)) rotate(calc(var(--rot) + 4deg)) translateY(-14px); }
+}
+.sticker{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.35rem; box-shadow:0 16px 34px rgba(0,0,0,.4); }
+.sticker-circle{ width:112px; height:112px; border-radius:50%; background:var(--safety-yellow); color:var(--ink); border:3px solid var(--ink); font-family:var(--font-mono); font-weight:700; font-size:.6rem; letter-spacing:.05em; }
+.sticker-circle i{ font-size:1.5rem; }
+.sticker-square{
+  width:118px; height:118px; background:var(--paper); color:var(--ink);
+  clip-path:polygon(0 0,100% 0,100% 100%,18% 100%,0 82%);
+  font-family:var(--font-mono); font-weight:700; font-size:.58rem; letter-spacing:.03em; text-align:center; padding:0 .6rem;
+}
+.sticker-square i{ font-size:1.4rem; }
+.sticker-hex{
+  width:104px; height:96px; background:var(--mat-black-2); border:3px solid var(--spray-red); color:var(--spray-red);
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); font-size:1.6rem;
+}
+.sticker-blob{
+  width:120px; height:112px; background:var(--mat-green-2); border:3px solid var(--safety-yellow); color:var(--safety-yellow);
+  border-radius:63% 37% 54% 46% / 43% 37% 63% 57%; font-size:1.6rem;
+}
+
+.scroll-indicator{
+  position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%); z-index:4;
+  display:flex; flex-direction:column; align-items:center; gap:.6rem;
+  font-family:var(--font-mono); font-size:.68rem; letter-spacing:.14em; color:var(--text-low);
+}
+.scroll-indicator .scroll-line{ width:1px; height:34px; background:var(--text-low); position:relative; overflow:hidden; }
+.scroll-indicator .scroll-line::after{
+  content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--safety-yellow);
+  animation:scrollDrip 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrip{ to{ top:100%; } }
+
+@media (max-width:768px){
+  .hero-stage{ display:none; }
+  .hero{ padding-block:7.5rem 4rem; }
+  .reg-mark{ display:none; }
+}
+
+/* =========================================================
+   MARQUESINA (cinta de peligro)
+========================================================= */
+.hazard-strip{ height:9px; background:repeating-linear-gradient(135deg, var(--ink) 0 10px, var(--safety-yellow) 10px 20px); }
+.marquee{ background:var(--safety-yellow); overflow:hidden; padding-block:1rem; }
+.marquee-track{ display:flex; width:max-content; gap:2.2rem; animation:marqueeScroll 22s linear infinite; }
+.marquee:hover .marquee-track{ animation-play-state:paused; }
+.marquee-track span{ font-family:var(--font-display); font-size:1.1rem; color:var(--ink); white-space:nowrap; }
+.marquee-track span.slash{ color:rgba(23,22,15,.4); }
+@keyframes marqueeScroll{ to{ transform:translateX(-50%); } }
+
+.marquee-dark{ background:var(--mat-black-2); border-block:1px solid var(--border-soft); }
+.marquee-track-rev{ animation-name:marqueeScrollRev; animation-duration:26s; }
+.marquee-dark .marquee-track span.outline{ color:var(--text-low); }
+.marquee-dark .marquee-track span.slash{ color:var(--spray-red); }
+@supports (-webkit-text-stroke:1px black){
+  .marquee-dark .marquee-track span.outline{ color:transparent; -webkit-text-stroke:1px var(--text-mid); }
+}
+@keyframes marqueeScrollRev{ from{ transform:translateX(-50%); } to{ transform:translateX(0); } }
+
+/* =========================================================
+   MATERIALES
+========================================================= */
+.materiales{ padding-block:4.5rem; background:var(--mat-black); }
+.materiales-row{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:1.6rem; }
+.mat-chip{
+  display:inline-flex; align-items:center; gap:.55rem; padding:.6rem 1.1rem;
+  border:1px solid var(--border-soft); border-radius:2px;
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; color:var(--text-mid);
+}
+.mat-chip .chip-dot{ width:7px; height:7px; border-radius:50%; }
+.mat-chip:nth-child(3n+1) .chip-dot{ background:var(--safety-yellow); }
+.mat-chip:nth-child(3n+2) .chip-dot{ background:var(--spray-red); }
+.mat-chip:nth-child(3n+3) .chip-dot{ background:var(--paper); }
+
+/* =========================================================
+   TARJETA "CALCOMANÍA" (elemento firma, esquina despegada)
+========================================================= */
+.sticker-card{
+  --rot:0deg; --lift:0px;
+  position:relative; background:var(--paper); color:var(--ink); padding:2.2rem 1.8rem 2.6rem;
+  clip-path:polygon(0 0,100% 0,100% 100%,12% 100%,0 88%);
+  box-shadow:0 12px 30px rgba(0,0,0,.3);
+  transform:rotate(var(--rot)) translateY(var(--lift));
+  transition:clip-path .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.sticker-card:hover{
+  clip-path:polygon(0 0,100% 0,100% 100%,18% 100%,0 76%);
+  --lift:-6px;
+  box-shadow:0 20px 42px rgba(0,0,0,.4);
+}
+.card-photo{
+  margin:-2.2rem -1.8rem 1.4rem; aspect-ratio:16/10; overflow:hidden; background:var(--paper-2);
+}
+.card-photo img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s var(--ease); }
+.sticker-card:hover .card-photo img{ transform:scale(1.08); }
+.card-icon{
+  width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; margin-bottom:1.3rem;
+}
+.sticker-card h3{ font-family:var(--font-display); font-size:1.1rem; margin-bottom:.7rem; line-height:1.3; }
+.sticker-card p{ color:var(--ink-muted); font-size:.9rem; line-height:1.55; }
+
+/* =========================================================
+   SERVICIOS
+========================================================= */
+.servicios{ background:var(--mat-green); }
+.servicios-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.8rem; }
+.servicio-card:nth-child(4n+1) .card-icon{ background:var(--safety-yellow); color:var(--ink); }
+.servicio-card:nth-child(4n+2) .card-icon{ background:var(--spray-red); color:var(--paper); }
+.servicio-card:nth-child(4n+3) .card-icon{ background:var(--ink); color:var(--paper); }
+.servicio-card:nth-child(4n+4) .card-icon{ background:var(--mat-green-2); color:var(--safety-yellow); }
+.servicio-card:nth-child(odd){ --rot:-1.4deg; }
+.servicio-card:nth-child(even){ --rot:1.2deg; margin-top:1.6rem; }
+@media (max-width:640px){ .servicio-card{ --rot:0deg !important; margin-top:0 !important; } }
+
+/* =========================================================
+   CATÁLOGO
+========================================================= */
+.catalogo{ background:var(--mat-black); }
+.filtros{ display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:2.6rem; }
+.filtro-btn{
+  padding:.55rem 1.2rem; border:1px solid var(--border-soft); border-radius:2px;
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--text-mid);
+  transition:all .25s var(--ease);
+}
+.filtro-btn:hover{ color:var(--text-hi); border-color:var(--text-hi); }
+.filtro-btn.active{ background:var(--safety-yellow); border-color:var(--safety-yellow); color:var(--ink); }
+
+.catalogo-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.6rem; }
+.catalogo-tile{
+  --rot:0deg; --lift:0px;
+  position:relative; background:var(--paper-2); color:var(--text-hi); padding:1.8rem; min-height:220px;
+  clip-path:polygon(0 0,100% 0,100% 100%,14% 100%,0 86%);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  box-shadow:0 12px 28px rgba(0,0,0,.3);
+  transform:rotate(var(--rot)) translateY(var(--lift));
+  transition:clip-path .35s var(--ease), transform .35s var(--ease);
+}
+.tile-photo{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
+  transition:transform .5s var(--ease);
+}
+.catalogo-tile:hover .tile-photo{ transform:scale(1.08); }
+.tile-overlay{
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(20,19,16,.1) 0%, rgba(20,19,16,.55) 55%, rgba(20,19,16,.92) 100%);
+}
+.tile-content{ position:relative; z-index:2; }
+.catalogo-tile::before{
+  content:attr(data-cat-label); position:absolute; top:1.2rem; right:1.2rem; z-index:2;
+  background:var(--safety-yellow); color:var(--ink); padding:.3rem .7rem; border-radius:2px;
+  font-family:var(--font-mono); font-size:.6rem; letter-spacing:.06em; text-transform:uppercase;
+}
+.catalogo-tile i{ font-size:1.7rem; margin-bottom:.7rem; color:var(--safety-yellow); }
+.catalogo-tile h4{ font-family:var(--font-display); font-size:1rem; margin-bottom:.3rem; color:var(--text-hi); }
+.catalogo-tile .tag{ font-family:var(--font-mono); font-size:.76rem; color:var(--text-mid); }
+.catalogo-tile:hover{ clip-path:polygon(0 0,100% 0,100% 100%,20% 100%,0 74%); --lift:-6px; }
+.catalogo-tile:nth-child(odd){ --rot:1.1deg; }
+.catalogo-tile:nth-child(even){ --rot:-1.3deg; margin-top:1.2rem; }
+@media (max-width:640px){ .catalogo-tile{ --rot:0deg !important; margin-top:0 !important; } }
+
+/* =========================================================
+   PROCESO
+========================================================= */
+.proceso{ background:var(--mat-green); }
+.proceso-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:2.2rem; position:relative; margin-top:1rem; }
+.proceso-steps::before{ content:''; position:absolute; top:27px; left:14%; right:8%; border-top:2px dashed var(--border-soft); z-index:0; }
+.proceso-connector-icon{ position:absolute; top:13px; left:1%; color:var(--safety-yellow); font-size:1.1rem; z-index:1; }
+.proceso-step{ position:relative; z-index:1; }
+.proceso-num{
+  display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%;
+  background:var(--mat-black); border:2px solid var(--safety-yellow); color:var(--safety-yellow);
+  font-family:var(--font-mono); font-weight:700; font-size:1.05rem; margin-bottom:1.1rem;
+}
+.proceso-step h3{ font-family:var(--font-display); font-size:1rem; margin-bottom:.5rem; }
+.proceso-step p{ color:var(--text-mid); font-size:.88rem; line-height:1.55; }
+
+@media (max-width:768px){
+  .proceso-steps{ grid-template-columns:1fr; gap:2rem; }
+  .proceso-steps::before,.proceso-connector-icon{ display:none; }
+}
+
+/* =========================================================
+   CONTACTO
+========================================================= */
+.contacto{ background:var(--mat-black); }
+.contacto-grid{ display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+.contacto-info p{ color:var(--text-mid); margin-bottom:2rem; max-width:440px; }
+.info-item{ display:flex; align-items:center; gap:1rem; margin-bottom:1.3rem; }
+.info-item i{
+  width:42px; height:42px; border-radius:50%; background:var(--mat-green-2); color:var(--safety-yellow);
+  display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0;
+}
+.info-item strong{ display:block; font-size:.85rem; color:var(--text-hi); }
+.info-item span{ font-family:var(--font-mono); font-size:.85rem; color:var(--text-mid); }
+.social-row{ display:flex; gap:.8rem; margin-top:1.6rem; }
+.social-row a{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--border-soft);
+  display:flex; align-items:center; justify-content:center; transition:all .25s var(--ease);
+}
+.social-row a:hover{ background:var(--safety-yellow); border-color:var(--safety-yellow); color:var(--ink); transform:translateY(-3px); }
+
+.contacto-form{
+  background:var(--mat-green); padding:2.4rem; border:1px solid var(--border-soft); position:relative; z-index:2;
+  clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);
+}
+.form-group{ margin-bottom:1.3rem; }
+.form-group label{
+  display:block; font-family:var(--font-mono); font-size:.73rem; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--text-mid); margin-bottom:.5rem;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%; padding:.85rem 1rem; background:var(--mat-black); border:1px solid var(--border-soft);
+  color:var(--text-hi); font-family:var(--font-body); font-size:.95rem; border-radius:2px;
+}
+.form-group select{
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23a6a394' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.4rem;
+}
+.form-group textarea{ resize:vertical; min-height:110px; }
+.form-group input::placeholder,.form-group textarea::placeholder{ color:var(--text-low); }
+
+@media (max-width:900px){ .contacto-grid{ grid-template-columns:1fr; gap:2.6rem; } }
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.footer{ background:var(--mat-black-2); padding-block:4.5rem 0; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:3rem; padding-bottom:3rem; }
+.footer-brand p{ color:var(--text-mid); font-size:.9rem; margin:1rem 0 1.2rem; max-width:280px; }
+.footer-links h4{ font-family:var(--font-mono); font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; color:var(--text-hi); margin-bottom:1.1rem; }
+.footer-links a{ display:block; color:var(--text-mid); font-size:.9rem; margin-bottom:.75rem; transition:color .25s; }
+.footer-links a:hover{ color:var(--safety-yellow); }
+.footer-bottom{
+  border-top:1px solid var(--border-soft); padding-block:1.6rem;
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;
+  font-family:var(--font-mono); font-size:.76rem; color:var(--text-low);
+}
+@media (max-width:768px){ .footer-grid{ grid-template-columns:1fr; gap:2rem; } }
+</style>
+</head>
+<body>
+
+<!-- Textura de grano sobre toda la página -->
+<div class="grain-overlay"></div>
+
+<!-- Cursor personalizado -->
+<div class="cursor-dot"></div>
+<div class="cursor-reticle"></div>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <span class="preloader-logo">ROTUGRAFIC</span>
+    <div class="preloader-line"></div>
+    <span class="preloader-tag">CARGANDO ESTUDIO</span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#inicio" class="nav-logo"><span class="dot"></span>ROTUGRAFIC</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio" class="nav-link">Inicio</a></li>
+      <li><a href="#servicios" class="nav-link">Servicios</a></li>
+      <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+      <li><a href="#proceso" class="nav-link">Proceso</a></li>
+      <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      <li class="mobile-only-cta"><a href="#contacto" class="btn btn-primary">Cotizar</a></li>
+    </ul>
+    <a href="#contacto" class="btn btn-primary btn-nav">Cotizar</a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-overlay"></div>
+  <span class="bg-word" style="top:8%;left:-2%;font-size:clamp(6rem,17vw,12rem);">URBANO</span>
+  <span class="bg-word" style="bottom:2%;right:-3%;font-size:clamp(5rem,13vw,9rem);color:var(--spray-red);opacity:.06;">DESIGN</span>
+  <span class="reg-mark reg-tl"></span><span class="reg-mark reg-tr"></span>
+  <span class="reg-mark reg-bl"></span><span class="reg-mark reg-br"></span>
+
+  <div class="hero-stage" id="heroStage">
+    <div class="sticker-layer" style="top:10%;left:2%;--rot:-10deg;--z:40px;--delay:0s;">
+      <div class="sticker sticker-circle"><i class="fa-solid fa-bolt"></i><span>ORIGINAL</span></div>
+    </div>
+    <div class="sticker-layer" style="top:58%;left:0%;--rot:8deg;--z:-25px;--delay:1.3s;">
+      <div class="sticker sticker-square"><i class="fa-solid fa-spray-can"></i><span>URBAN DESIGN</span></div>
+    </div>
+    <div class="sticker-layer" style="top:14%;right:3%;--rot:12deg;--z:55px;--delay:.7s;">
+      <div class="sticker sticker-hex"><i class="fa-solid fa-flag-checkered"></i></div>
+    </div>
+    <div class="sticker-layer" style="top:60%;right:2%;--rot:-7deg;--z:-15px;--delay:1.9s;">
+      <div class="sticker sticker-blob"><i class="fa-solid fa-paint-roller"></i></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow hero-eyebrow">// Estudio de Diseño e Impresión</span>
+      <h1 class="hero-title">
+        <span class="line">ROTUGRAFIC</span>
+        <span class="line outline">DESIGN</span>
+      </h1>
+      <p class="hero-subtitle">Calcomanías, rotulados, estampados e impresiones con actitud urbana. Le damos identidad a tu marca, tu negocio o tu vehículo, sin pasar desapercibidos.</p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn btn-primary">Ver catálogo <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
+        <a href="#contacto" class="btn btn-outline"><i class="fa-brands fa-whatsapp"></i> Cotiza ahora</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- Marquesina -->
+<div class="hazard-strip"></div>
+<div class="marquee">
+  <div class="marquee-track">
+    <span>CALCOMANÍAS</span><span class="slash">/</span>
+    <span>ROTULADOS</span><span class="slash">/</span>
+    <span>IMPRESIONES</span><span class="slash">/</span>
+    <span>ESTAMPADOS</span><span class="slash">/</span>
+    <span>TARJETAS</span><span class="slash">/</span>
+    <span>LIVERY VEHICULAR</span><span class="slash">/</span>
+    <span>CALCOMANÍAS</span><span class="slash">/</span>
+    <span>ROTULADOS</span><span class="slash">/</span>
+    <span>IMPRESIONES</span><span class="slash">/</span>
+    <span>ESTAMPADOS</span><span class="slash">/</span>
+    <span>TARJETAS</span><span class="slash">/</span>
+    <span>LIVERY VEHICULAR</span><span class="slash">/</span>
+  </div>
+</div>
+<div class="marquee marquee-dark">
+  <div class="marquee-track marquee-track-rev">
+    <span class="outline">100% ORIGINAL</span><span class="slash">✦</span>
+    <span class="outline">HECHO A MANO</span><span class="slash">✦</span>
+    <span class="outline">ESTILO URBANO</span><span class="slash">✦</span>
+    <span class="outline">DISEÑO PROPIO</span><span class="slash">✦</span>
+    <span class="outline">100% ORIGINAL</span><span class="slash">✦</span>
+    <span class="outline">HECHO A MANO</span><span class="slash">✦</span>
+    <span class="outline">ESTILO URBANO</span><span class="slash">✦</span>
+    <span class="outline">DISEÑO PROPIO</span><span class="slash">✦</span>
+  </div>
+</div>
+<div class="hazard-strip"></div>
+
+<!-- Materiales -->
+<section class="materiales">
+  <div class="container">
+    <span class="eyebrow reveal">// Materiales y acabados</span>
+    <div class="materiales-row reveal">
+      <span class="mat-chip"><span class="chip-dot"></span>Vinilo Mate</span>
+      <span class="mat-chip"><span class="chip-dot"></span>Vinilo Brillante</span>
+      <span class="mat-chip"><span class="chip-dot"></span>Vinilo Reflectivo</span>
+      <span class="mat-chip"><span class="chip-dot"></span>One-Way (Perforado)</span>
+      <span class="mat-chip"><span class="chip-dot"></span>Sublimación</span>
+      <span class="mat-chip"><span class="chip-dot"></span>Vinilo Textil</span>
+      <span class="mat-chip"><span class="chip-dot"></span>Impresión UV</span>
+      <span class="mat-chip"><span class="chip-dot"></span>Laminado Anti-UV</span>
+    </div>
+  </div>
+</section>
+
+<!-- Servicios -->
+<section class="servicios torn-top" id="servicios">
+  <span class="bg-number">02</span>
+  <span class="glow glow-red" style="width:340px;height:340px;top:10%;left:-6%;"></span>
+  <span class="glow glow-yellow" style="width:280px;height:280px;bottom:-8%;right:6%;"></span>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">// Lo que hacemos</span>
+      <h2 class="section-title">NUESTROS <span class="accent">SERVICIOS</span></h2>
+      <p class="section-sub">Ocho especialidades, un mismo estándar: diseño propio, materiales de calidad y acabado urbano en cada pieza.</p>
+    </div>
+    <div class="servicios-grid">
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-vinilos/640/400" alt="Calcomanías y vinilos" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-tags"></i></div>
+        <h3>Calcomanías y Vinilos</h3>
+        <p>Calcomanías de corte y vinilos full color, resistentes al agua y los rayos UV, listos para interior o exterior.</p>
+      </div>
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-rotulado/640/400" alt="Rotulados comerciales" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-sign-hanging"></i></div>
+        <h3>Rotulados Comerciales</h3>
+        <p>Rotulación de fachadas, vitrinas y espacios comerciales que hacen que tu negocio se note desde la calle.</p>
+      </div>
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-impresion/640/400" alt="Impresiones digitales" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-print"></i></div>
+        <h3>Impresiones Digitales</h3>
+        <p>Impresión digital de alta resolución en distintos materiales, lista para cualquier pieza publicitaria.</p>
+      </div>
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-tarjetas/640/400" alt="Tarjetas de presentación" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
+        <h3>Tarjetas de Presentación</h3>
+        <p>Tarjetas con acabados premium para dejar una primera impresión que no se olvida.</p>
+      </div>
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-gorras/640/400" alt="Gorras y camisas" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-shirt"></i></div>
+        <h3>Gorras y Camisas</h3>
+        <p>Estampado textil de alta durabilidad para uniformes, merchandising y marcas de ropa.</p>
+      </div>
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-tazas/640/400" alt="Tazas y vasos" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3>Tazas y Vasos</h3>
+        <p>Sublimación en tazas, vasos y termos, ideales para regalos corporativos y promocionales.</p>
+      </div>
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-flota/640/400" alt="Rotulados vehiculares" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-truck"></i></div>
+        <h3>Rotulados Vehiculares</h3>
+        <p>Rotulación publicitaria para vehículos comerciales y flotas: tu marca rodando por la ciudad.</p>
+      </div>
+      <div class="servicio-card sticker-card tilt-card">
+        <div class="card-photo"><img src="https://picsum.photos/seed/rotugrafic-livery/640/400" alt="Livery para vehículos y motos" loading="lazy"></div>
+        <div class="card-icon"><i class="fa-solid fa-motorcycle"></i></div>
+        <h3>Livery Vehículos y Motos</h3>
+        <p>Diseños de livery originales y 100% personalizados para carros y motos, con actitud urbana pura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catálogo -->
+<section class="catalogo torn-top" id="catalogo">
+  <span class="bg-number left">03</span>
+  <span class="glow glow-yellow" style="width:360px;height:360px;top:-10%;right:-5%;"></span>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">// Explora</span>
+      <h2 class="section-title">NUESTRO <span class="accent">CATÁLOGO</span></h2>
+      <p class="section-sub">Filtra por categoría y encuentra la pieza que tu proyecto necesita.</p>
+    </div>
+    <div class="filtros">
+      <button class="filtro-btn active" data-filter="all">Todos</button>
+      <button class="filtro-btn" data-filter="calcomanias">Calcomanías</button>
+      <button class="filtro-btn" data-filter="impresion">Impresión</button>
+      <button class="filtro-btn" data-filter="textil">Textil</button>
+      <button class="filtro-btn" data-filter="vehicular">Vehicular</button>
+    </div>
+    <div class="catalogo-grid" id="catalogoGrid">
+      <div class="catalogo-tile tilt-card" data-category="calcomanias" data-cat-label="Calcomanías">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-vinilos/500/500" alt="Vinilos de corte" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-tags"></i>
+          <h4>Vinilos de Corte</h4>
+          <span class="tag">Full color · resistente al agua</span>
+        </div>
+      </div>
+      <div class="catalogo-tile tilt-card" data-category="calcomanias" data-cat-label="Rotulación">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-rotulado/500/500" alt="Rotulados comerciales" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-sign-hanging"></i>
+          <h4>Rotulados Comerciales</h4>
+          <span class="tag">Fachadas y vitrinas</span>
+        </div>
+      </div>
+      <div class="catalogo-tile tilt-card" data-category="impresion" data-cat-label="Impresión">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-impresion/500/500" alt="Impresiones digitales" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-print"></i>
+          <h4>Impresiones Digitales</h4>
+          <span class="tag">Alta resolución</span>
+        </div>
+      </div>
+      <div class="catalogo-tile tilt-card" data-category="impresion" data-cat-label="Papelería">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-tarjetas/500/500" alt="Tarjetas de presentación" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-id-card"></i>
+          <h4>Tarjetas de Presentación</h4>
+          <span class="tag">Acabados premium</span>
+        </div>
+      </div>
+      <div class="catalogo-tile tilt-card" data-category="textil" data-cat-label="Textil">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-gorras/500/500" alt="Gorras y camisas" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-shirt"></i>
+          <h4>Gorras y Camisas</h4>
+          <span class="tag">Estampado duradero</span>
+        </div>
+      </div>
+      <div class="catalogo-tile tilt-card" data-category="textil" data-cat-label="Sublimación">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-tazas/500/500" alt="Tazas y vasos" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-mug-hot"></i>
+          <h4>Tazas y Vasos</h4>
+          <span class="tag">Full color</span>
+        </div>
+      </div>
+      <div class="catalogo-tile tilt-card" data-category="vehicular" data-cat-label="Vehicular">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-flota/500/500" alt="Rotulados de flotas" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-truck"></i>
+          <h4>Rotulados de Flotas</h4>
+          <span class="tag">Publicidad rodante</span>
+        </div>
+      </div>
+      <div class="catalogo-tile tilt-card" data-category="vehicular" data-cat-label="Livery">
+        <img class="tile-photo" src="https://picsum.photos/seed/rotugrafic-tile-livery/500/500" alt="Livery carros y motos" loading="lazy">
+        <div class="tile-overlay"></div>
+        <div class="tile-content">
+          <i class="fa-solid fa-motorcycle"></i>
+          <h4>Livery Carros y Motos</h4>
+          <span class="tag">Diseño original</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proceso -->
+<section class="proceso torn-top" id="proceso">
+  <span class="bg-number">04</span>
+  <span class="glow glow-red" style="width:300px;height:300px;bottom:-12%;left:8%;"></span>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">// Cómo trabajamos</span>
+      <h2 class="section-title">NUESTRO <span class="accent">PROCESO</span></h2>
+      <p class="section-sub">De la idea a la entrega, en cuatro pasos claros.</p>
+    </div>
+    <div class="proceso-steps">
+      <i class="fa-solid fa-scissors proceso-connector-icon"></i>
+      <div class="proceso-step">
+        <span class="proceso-num">01</span>
+        <h3>Consulta</h3>
+        <p>Nos cuentas tu idea, tu marca o el proyecto que tienes en mente, sin compromiso.</p>
+      </div>
+      <div class="proceso-step">
+        <span class="proceso-num">02</span>
+        <h3>Diseño</h3>
+        <p>Creamos una propuesta de diseño 100% personalizada para tu proyecto.</p>
+      </div>
+      <div class="proceso-step">
+        <span class="proceso-num">03</span>
+        <h3>Producción</h3>
+        <p>Fabricamos con materiales de calidad y acabados profesionales, cuidando cada detalle.</p>
+      </div>
+      <div class="proceso-step">
+        <span class="proceso-num">04</span>
+        <h3>Entrega</h3>
+        <p>Recibes tu producto listo para lucir en tu negocio, tu marca o tu vehículo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section class="contacto torn-top" id="contacto">
+  <span class="bg-number left">05</span>
+  <span class="glow glow-yellow" style="width:320px;height:320px;top:-8%;right:-4%;"></span>
+  <div class="container contacto-grid">
+    <div class="contacto-info reveal">
+      <span class="eyebrow">// Hablemos</span>
+      <h2 class="section-title">CREEMOS ALGO <span class="accent">JUNTOS</span></h2>
+      <p>Cuéntanos qué necesitas y te respondemos con una propuesta a la medida de tu proyecto.</p>
+      <div class="info-item">
+        <i class="fa-brands fa-whatsapp"></i>
+        <div><strong>WhatsApp</strong><span>+58 424-2268933</span></div>
+      </div>
+      <div class="info-item">
+        <i class="fa-brands fa-instagram"></i>
+        <div><strong>Instagram</strong><span>@rotugrafic.design</span></div>
+      </div>
+      <div class="info-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <div><strong>Ubicación</strong><span>Venezuela</span></div>
+      </div>
+    </div>
+
+    <form class="contacto-form reveal" id="contactForm">
+      <div class="form-group">
+        <label for="f-nombre">Nombre</label>
+        <input type="text" id="f-nombre" name="nombre" required placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label for="f-servicio">Servicio de interés</label>
+        <select id="f-servicio" name="servicio" required>
+          <option value="" disabled selected>Selecciona un servicio</option>
+          <option>Calcomanías y Vinilos</option>
+          <option>Rotulados Comerciales</option>
+          <option>Impresiones Digitales</option>
+          <option>Tarjetas de Presentación</option>
+          <option>Gorras y Camisas</option>
+          <option>Tazas y Vasos</option>
+          <option>Rotulados Vehiculares</option>
+          <option>Livery para Vehículos y Motos</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="f-mensaje">Mensaje</label>
+        <textarea id="f-mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Enviar por WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#inicio" class="nav-logo"><span class="dot"></span>ROTUGRAFIC</a>
+      <p>Diseño e impresión con actitud urbana. Calcomanías, rotulados y estampados para tu marca, tu negocio o tu vehículo.</p>
+      <div class="social-row">
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Navegación</h4>
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="footer-links">
+      <h4>Servicios</h4>
+      <a href="#servicios">Calcomanías y Vinilos</a>
+      <a href="#servicios">Rotulados</a>
+      <a href="#servicios">Estampados Textiles</a>
+      <a href="#servicios">Livery Vehicular</a>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <p>&copy; <span id="year">2026</span> Rotugrafic Design. Todos los derechos reservados.</p>
+    <p>Diseño urbano · Venezuela</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Año dinámico en el footer
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  initNavbarScroll();
+  initMobileMenu();
+  initFiltros();
+  initContactForm();
+
+  if (isFinePointer && !prefersReducedMotion) {
+    initCustomCursor();
+    initTiltCards();
+    initHeroParallax();
+    initMagneticButtons();
+  }
+
+  var gsapReady = false;
+  try {
+    if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+      initHeroTimeline();
+      initScrollReveals();
+      initParallaxScroll();
+      gsapReady = true;
+    }
+  } catch (err) {
+    console.warn('No se pudieron iniciar las animaciones GSAP:', err);
+  }
+  if (!gsapReady) {
+    showAllReveals();
+  }
+});
+
+// Red de seguridad: si GSAP falla, el contenido igual se muestra
+function showAllReveals() {
+  document.querySelectorAll('.reveal, .servicio-card, .catalogo-tile, .proceso-step').forEach(function (el) {
+    el.style.opacity = '1';
+  });
+}
+
+// Navbar: cambia de estilo al hacer scroll
+function initNavbarScroll() {
+  var navbar = document.getElementById('navbar');
+  if (!navbar) return;
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+}
+
+// Menú móvil (hamburguesa)
+function initMobileMenu() {
+  var hamburger = document.getElementById('hamburger');
+  var navLinks = document.getElementById('navLinks');
+  if (!hamburger || !navLinks) return;
+  hamburger.addEventListener('click', function () {
+    var isOpen = navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  navLinks.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navLinks.classList.remove('active');
+      hamburger.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+}
+
+// Cursor personalizado tipo mira de plotter de corte
+function initCustomCursor() {
+  var cursorDot = document.querySelector('.cursor-dot');
+  var cursorRing = document.querySelector('.cursor-reticle');
+  if (!cursorDot || !cursorRing) return;
+
+  document.body.classList.add('has-custom-cursor');
+  var mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  window.addEventListener('mousemove', function (e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.transform = 'translate(' + mouseX + 'px,' + mouseY + 'px)';
+  });
+
+  function loop() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    cursorRing.style.transform = 'translate(' + ringX + 'px,' + ringY + 'px)';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  document.querySelectorAll('a, button, .sticker-card, .catalogo-tile').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { document.body.classList.add('cursor-hover'); });
+    el.addEventListener('mouseleave', function () { document.body.classList.remove('cursor-hover'); });
+  });
+}
+
+// Inclinación 3D de tarjetas al pasar el mouse
+function initTiltCards() {
+  var cards = document.querySelectorAll('.tilt-card');
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      var cx = rect.width / 2;
+      var cy = rect.height / 2;
+      var rotateX = ((y - cy) / cy) * -6;
+      var rotateY = ((x - cx) / cx) * 6;
+      card.style.transform = 'perspective(900px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-6px)';
+    });
+    card.addEventListener('mouseleave', function () {
+      card.style.transform = '';
+    });
+  });
+}
+
+// Paralaje 3D del clúster de calcomanías del hero, según posición del mouse
+function initHeroParallax() {
+  var hero = document.querySelector('.hero');
+  var stage = document.getElementById('heroStage');
+  if (!hero || !stage) return;
+  hero.addEventListener('mousemove', function (e) {
+    var rect = hero.getBoundingClientRect();
+    var relX = (e.clientX - rect.left) / rect.width - 0.5;
+    var relY = (e.clientY - rect.top) / rect.height - 0.5;
+    stage.style.transform = 'rotateX(' + (relY * -7) + 'deg) rotateY(' + (relX * 9) + 'deg)';
+  });
+  hero.addEventListener('mouseleave', function () {
+    stage.style.transform = '';
+  });
+}
+
+// Botones magnéticos: se desplazan levemente hacia el cursor
+function initMagneticButtons() {
+  document.querySelectorAll('.btn').forEach(function (btn) {
+    btn.addEventListener('mousemove', function (e) {
+      var rect = btn.getBoundingClientRect();
+      var x = e.clientX - rect.left - rect.width / 2;
+      var y = e.clientY - rect.top - rect.height / 2;
+      btn.style.setProperty('--mx', (x * 0.25) + 'px');
+      btn.style.setProperty('--my', (y * 0.25) + 'px');
+    });
+    btn.addEventListener('mouseleave', function () {
+      btn.style.setProperty('--mx', '0px');
+      btn.style.setProperty('--my', '0px');
+    });
+  });
+}
+
+// Filtros del catálogo
+function initFiltros() {
+  var btns = document.querySelectorAll('.filtro-btn');
+  var tiles = document.querySelectorAll('.catalogo-tile');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      var hasGsap = typeof gsap !== 'undefined';
+      tiles.forEach(function (tile) {
+        var match = filter === 'all' || tile.dataset.category === filter;
+        if (hasGsap) {
+          if (match) {
+            tile.style.display = '';
+            gsap.to(tile, { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' });
+          } else {
+            gsap.to(tile, {
+              opacity: 0, scale: 0.92, duration: 0.25, ease: 'power2.in',
+              onComplete: function () { tile.style.display = 'none'; }
+            });
+          }
+        } else {
+          tile.style.display = match ? '' : 'none';
+        }
+      });
+    });
+  });
+}
+
+// Formulario de contacto: arma un mensaje de WhatsApp con los datos
+function initContactForm() {
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  var numeroWhatsapp = '584242268933'; // Número real de Rotugrafic Design
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nombre = form.nombre.value.trim();
+    var servicio = form.servicio.value;
+    var mensaje = form.mensaje.value.trim();
+    var texto = 'Hola Rotugrafic Design, soy ' + nombre + '. Me interesa: ' + servicio + '. ' + mensaje;
+    var url = 'https://wa.me/' + numeroWhatsapp + '?text=' + encodeURIComponent(texto);
+    window.open(url, '_blank', 'noopener');
+  });
+}
+
+// Secuencia de entrada del hero
+function initHeroTimeline() {
+  var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from('.hero-eyebrow', { opacity: 0, y: 20, duration: 0.6 })
+    .from('.hero-title .line', { opacity: 0, y: 70, duration: 0.9, stagger: 0.15 }, '-=0.3')
+    .from('.hero-subtitle', { opacity: 0, y: 20, duration: 0.6 }, '-=0.4')
+    .from('.hero-actions', { opacity: 0, y: 20, duration: 0.6 }, '-=0.4')
+    .from('.scroll-indicator', { opacity: 0, duration: 0.6 }, '-=0.3');
+}
+
+// Revelado de secciones al hacer scroll
+function initScrollReveals() {
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    gsap.from(el, {
+      opacity: 0, y: 40, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  gsap.from('.servicios-grid .servicio-card', {
+    opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '.servicios-grid', start: 'top 80%' }
+  });
+
+  gsap.from('.catalogo-grid .catalogo-tile', {
+    opacity: 0, y: 40, duration: 0.7, stagger: 0.08, ease: 'power3.out',
+    scrollTrigger: { trigger: '.catalogo-grid', start: 'top 80%' }
+  });
+
+  gsap.from('.proceso-steps .proceso-step', {
+    opacity: 0, y: 30, duration: 0.6, stagger: 0.15, ease: 'power3.out',
+    scrollTrigger: { trigger: '.proceso-steps', start: 'top 80%' }
+  });
+
+  // Los títulos entran desenfocados y enfocan al hacer scroll
+  document.querySelectorAll('.section-title').forEach(function (el) {
+    gsap.from(el, {
+      filter: 'blur(16px)', duration: 1, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+}
+
+// Paralaje real de scroll sobre la cuadrícula de fondo del hero
+function initParallaxScroll() {
+  gsap.to('.hero-grid-overlay', {
+    yPercent: 20, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
+  });
+}
+</script>
+</body>
+</html>
